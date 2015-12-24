@@ -206,8 +206,8 @@ _[[top|Function-Definitions]]_
 **Definition**
 
 ```C
-void updateKernelArgument(int argIndex, void *argument, size_t argumentSize, OpenCL_IO io, OpenCL_MemType memType);
-void updateKernelArgument(OpenCL_Argument arg);	
+void OpenCL_Data::updateKernelArgument(int argIndex, void *argument, size_t argumentSize, OpenCL_IO io, OpenCL_MemType memType);
+void OpenCL_Data::updateKernelArgument(OpenCL_Argument arg);	
 ```
 
 **Description**
@@ -235,7 +235,7 @@ _[[top|Function-Definitions]]_
 **Definition**
 
 ```C
-void removeKernelArgument(int argIndex);	
+void OpenCL_Data::removeKernelArgument(int argIndex);	
 ```
 
 **Description**
@@ -257,7 +257,7 @@ _[[top|Function-Definitions]]_
 **Definition**
 
 ```C
-OpenCL_Argument getKernelArgument(int argIndex);	
+OpenCL_Argument OpenCL_Data::getKernelArgument(int argIndex);	
 ```
 
 **Description**
@@ -271,6 +271,108 @@ This function will provide the argument of a specified argIndex in the form of a
 **Return**
 
 This function returns an [[OpenCL_Argument|Struct-Definitions]] structure with a copy of the information of the argIndex argument data.
+
+_[[top|Function-Definitions]]_
+
+---
+
+
+#### initialize()
+
+**Definition**
+
+```C
+void OpenCL_Data::initialize();	
+```
+
+**Description**
+
+This function initializes an openCL device so that it can be used for calculations. All arguments must be specified before calling this function, as it will establish all of the buffers for the arguments. 
+
+**Parameters**
+
+This function does not accept any input and will provide debug information in terms of visual feedback.
+
+_[[top|Function-Definitions]]_
+
+---
+
+#### writeBuffers()
+
+**Definition**
+
+```C
+void OpenCL_Data::writeBuffers();	
+```
+
+**Description**
+
+This function will copy all of the data pointed to by the arguments into the OpenCL buffers. Information may be freely modified before this function is called. This writes data to the OpenCL device.
+
+**Parameters**
+
+This function does not accept any input and will provide debug information in terms of visual feedback.
+
+_[[top|Function-Definitions]]_
+
+---
+
+#### start()
+
+**Definition**
+
+```C
+void OpenCL_Data::start(int globalWorkSize, int localWorkSize);	
+```
+
+**Description**
+
+This function will begin execution of the kernel file on the OpenCL device. To read more about how the input parameters affect execution, please read about how the [[OpenCL runtime|OpenCL-Description]] works.
+
+**Parameters**
+
+- _globalWorkSize_: This parameter specifies the total number of jobs that are to be completed on the OpenCL device.
+- _localWorkSize_: This parameter specifies the number of jobs that will be completed by each individual compute unit.
+
+_[[top|Function-Definitions]]_
+
+---
+
+#### readResults()
+
+**Definition**
+
+```C
+void OpenCL_Data::readResults();	
+```
+
+**Description**
+
+This function reads all of the INOUT and OUTPUT parameters from the OpenCL device back to the host processor.
+
+**Parameters**
+
+This function does not accept any input and will provide debug information in terms of visual feedback.
+
+_[[top|Function-Definitions]]_
+
+---
+
+#### initializeBuffers()
+
+**Definition**
+
+```C
+void OpenCL_Data::initializeBuffers();	
+```
+
+**Description**
+
+This function initializes all buffers for each argument. This function should not be called by the user, and is called by the `initialize()` function.
+
+**Parameters**
+
+This function does not accept any input and will provide debug information in terms of visual feedback.
 
 _[[top|Function-Definitions]]_
 
