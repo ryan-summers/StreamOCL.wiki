@@ -1,0 +1,1 @@
+StreamOCL was written by Ryan Summers for use in research at Washington State University and the Hochschule Zittau-Goerlitz. For support or suggestions, please email Ryan (ryan.summers@wsu.edu).
