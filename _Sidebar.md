@@ -1,8 +1,8 @@
 #### [[StreamOCL|Home]]
+##### [[How to Use StreamOCL|How-to-Use-the-Library]]
 
 ---
 
-- [[How to Use StreamOCL|How-to-Use-the-Library]]
 - [[Function Descriptions|Function-Descriptions]]
 - [[Structure Definitions|Struct-Definitions]]
 - [[Enumerations|Enum-Definitions]]
