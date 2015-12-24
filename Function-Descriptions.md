@@ -7,7 +7,7 @@ The purpose of this page is to provide information about how to use each of the 
 
 ##### Querying Functions
 - [[queryPlatforms()|Function-Descriptions#queryplatforms]]
-- [[queryAllDevices()|Function-Descriptions3queryalldevices]]
+- [[queryAllDevices()|Function-Descriptions#queryalldevices]]
 - [[queryDevices()|Function-Descriptions#querydevices]]
 - [[queryMemoryInfo()|Function-Descriptions#querymemoryinfo]]
 
