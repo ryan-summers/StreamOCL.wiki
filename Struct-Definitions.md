@@ -1,6 +1,8 @@
 ### Structure Definitions
 StreamOCL utilizes a single structure in its functionality. It is not important to understand this structure to use the library, as it is largely used internally. This structure was provided as a convenience to end users in hopes that some may find it useful.
 
+---
+
 #### OpenCL_Argument
 **Definition:**
 ```C
