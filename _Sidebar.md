@@ -1,5 +1,5 @@
-#### [[StreamOCL|Home]]
-##### [[How to Use StreamOCL|How-to-Use-the-Library]]
+### [[StreamOCL|Home]]
+###### [[How to Use StreamOCL|How-to-Use-the-Library]]
 
 ---
 
