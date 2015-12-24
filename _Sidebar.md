@@ -10,7 +10,7 @@
 
 ---
 
-###### [[OpenCL Runtime Description|OpenCL-Description]]
+###### [[The OpenCL Runtime|OpenCL-Description]]
 
 
 ---
