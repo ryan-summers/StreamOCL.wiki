@@ -1,0 +1,23 @@
+### OpenCL Runtime Description
+This wiki page will quickly discuss the OpenCL runtime description, but will not go entirely in depth about how it works. The main purpose of this description is to provide context as to why StreamOCL is structured in the way that it is.
+
+---
+
+#### The OpenCL Runtime
+OpenCL has a very dynamic runtime that allows for many different uses within parallel computing. It was developed as a standard general API for interfacing with any computing device. OpenCL utilizes the concept of a platform and a device to distinguish exactly where it will be doing any computation - this is because OpenCL is defined in a way that it can be used for _any_ form of computer. A platform is  some  arbitrary collection of OpenCL devices. An OpenCL device is specifically some form of processor, such as a GPU, an FPGA, a CPU, or an accelerator. OpenCL can utilize as many devices as it wishes for computing asynchronously, but that goes beyond the scope of this description.
+
+To enumerate different platforms and devices, OpenCL assigns unique IDs to each. These IDs are simply a way of easily specifying which platform and which ID it will be working with. Once the platform and ID have been specified, OpenCL creates two important control structures for the device. OpenCL utilizes a Command Queue and a Context. A context is simply an environment of the OpenCL device, while the command queue is exactly as described. The command queue is used for queueing up commands to send to the OpenCL device to be processed in order. Examples of commands are writing data to the device, reading data from the device, or starting calculation on the device.
+
+OpenCL also needs a method of creating a program to execute on the OpenCL device. To accomplish this, it utilizes the concept of a kernel file. OpenCL requires some input file that contains the source code for the functions that will run on the OpenCL device. This source file must conform to certain C standards - more of these standards are not covered here and can be read about in the OpenCL programming specification. OpenCL reads this file as a plaintext file and then runs the text through its own internal compiler. It will generate compiler output to provide information if the code does not successfully compile as well. Once the code has been compiled, it creates a binary for configuring the device and loads the program onto the OpenCL device.
+
+After the source file has been compiled and the device has been prepared, information needs to be provided to the OpenCL device in the form of information. To accomplish this, OpenCL utilizes the general concept of buffers. Buffers are simply memory sections that are written to or read from the device - they may be inputs, outputs, or both. Buffers are then written to the device memory so that it can be executed.
+
+Finally, the OpenCL device is ready to do any form of calculation it would like, and execution can begin. This arrives at a crucial point for OpenCL where the developer must specify the range that the kernel will process over. This is the key point of the parallel computing aspect of OpenCL. A kernel file can be run across all of the cores of the OpenCL device for high levels of parallelism. A user must specify the total number of jobs that must be conducted (typically referred to as the global work size) as well as the size that each compute unit will work on simultaneously. A compute unit is a collection of processors that are able to do work, and each device has a recommended number of jobs per compute unit. The amount of jobs that each compute unit must process at once is referred to as the local work size.
+
+It is important to note that OpenCL performance varies _drastically_ based upon the global work size and local work size. Testing these to determine the proper settings is crucial to a well-structured and high-performance OpenCL implementation. Additionally, it is _vital_ that users utilize local memory spaces to improve efficiency. Without utilizing compute units local memory spaces, data access is drastically slowed due to bottle-necking through the global memory buffer.
+
+Finally, information must be transferred from the OpenCL device back to the host computer. This is also done in the form of buffers.
+
+After OpenCL has finished, all the resources must be properly released to allow for future use.
+
+This concludes a simple description of how the OpenCL runtime works. To understand more, please read up on the OpenCL Programming Specification.
