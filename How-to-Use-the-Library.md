@@ -30,12 +30,8 @@ There are a number of steps to utilizing StreamOCL in your application:
 
 3. After the program is set, arguments for the OpenCL function need to be specified. For each argument of the OpenCL Function, call StreamOCL's `setKernelArgument()` function. There are a number of ways to set the kernel argument, including supplying an `OpenCL_Argument` parameter or supplying all of the different parameters to define an argument. The function has been overloaded to allow for dynamic use. Parameters may be modified by utilizing the `updateKernelArgument()` or `removeKernelArgument()`. There may be only one kernel argument per argument index. That means that only one argument may be supplied with argument index, and the argument index is a unique specifier for an `OpenCL_Argument`. The library will throw an error to the user if they attempt to assign an argument to an argument index that is already in use.
 
-4. After the Kernel file has been specified and all arguments are declared, OpenCL needs to run the text file through a compiler and create a program to run on the OpenCL device. Additionally, it needs to create buffers for writing information to and from the OpenCL device. Once the kernel is set and all kernel arguments have been specified, call StreamOCL's `initialize()` function. This function will parse the program and provide any debug information about the source file so that you can correct any mistakes in it. It will additionally create buffers for reading and writing to the OpenCL Device.
+4. Once the device is prepared to start running, start OpenCL computation by calling StreamOCL's `start()` function. This will begin all associated calculation on the OpenCL device.
 
-5. Before running the OpenCL program, the data buffers must be written to the OpenCL device. StreamOCL provides a single function for writing all data to the OpenCL device. This can be done by utilizing the 'writeResults()` function.
-
-6. Once the device is prepared to start running, start OpenCL computation by calling StreamOCL's `start()` function. This will begin all associated calculation on the OpenCL device.
-
-7. Finally, once the device has completed all of it's calculations, StreamOCL provides a method to read all of the output through the `readResults()` function. This function will enqueue a command to read any buffer specified as OUTPUT or INOUT from the device to the host.
+5. Finally, once the device has completed all of it's calculations, StreamOCL provides a method to read all of the output through the `readResults()` function. This function will enqueue a command to read any buffer specified as OUTPUT or INOUT from the device to the host.
 
 In the future, a small example will be provided in the library to show utilizing StreamOCL as an interface to the OpenCL API.
